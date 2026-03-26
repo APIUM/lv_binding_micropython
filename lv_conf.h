@@ -260,7 +260,9 @@
     #define LV_USE_DRAW_PXP 1
 
     /** Use PXP to rotate display.*/
+    #ifndef LV_USE_ROTATE_PXP
     #define LV_USE_ROTATE_PXP 0
+    #endif
 
     #if LV_USE_DRAW_PXP && LV_USE_OS
         /** Use additional draw thread for PXP processing.*/
