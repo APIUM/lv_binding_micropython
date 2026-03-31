@@ -114,7 +114,7 @@
 #define LV_DRAW_BUF_STRIDE_ALIGN                1
 
 /** Align start address of draw_buf addresses to this bytes*/
-#define LV_DRAW_BUF_ALIGN                       4
+#define LV_DRAW_BUF_ALIGN                       64  /* VGLite GPU requires 64-byte alignment */
 
 /** Using matrix for transformations.
  * Requirements:
@@ -229,7 +229,7 @@
 
 /** Use NXP's VG-Lite GPU on iMX RTxxx platforms. */
 #ifndef LV_USE_DRAW_VGLITE
-#define LV_USE_DRAW_VGLITE 0
+#define LV_USE_DRAW_VGLITE 1
 #endif
 
 #if LV_USE_DRAW_VGLITE
@@ -296,7 +296,7 @@
 /** Draw using cached SDL textures*/
 #define LV_USE_DRAW_SDL 0
 
-/** Use VG-Lite GPU. */
+/** Use VG-Lite GPU (generic backend - requires newer VGLite SDK). */
 #define LV_USE_DRAW_VG_LITE 0
 
 #if LV_USE_DRAW_VG_LITE
